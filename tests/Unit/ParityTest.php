@@ -6,13 +6,14 @@ use Capibr\Core\Contracts\DocumentMeta;
 use Capibr\Renavam\Renavam;
 
 /*
- * Cross-language parity: spec/renavam.json at the repository root is read by this file
- * and by packages/js/renavam/tests/parity.test.ts. Add or change cases only in that JSON.
+ * Paridade entre linguagens: spec/renavam.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/renavam/tests/parity.test.ts e pelos testes de paridade de Python
+ * e Java. Inclua ou altere casos só nesse JSON.
  */
 
 /**
- * Walks up from $start to the nearest spec/$file, so the test works from any copy of the
- * package (Infection runs it from a temporary directory).
+ * Sobe a partir de $start até o spec/$file mais próximo, para o teste funcionar em
+ * qualquer cópia do pacote (o Infection o roda a partir de um diretório temporário).
  */
 function renavamSpecPath(string $start, string $file): string
 {
@@ -51,8 +52,8 @@ describe('Parity: spec/renavam.json, same answers in PHP and TypeScript', functi
 
     foreach ($spec['cases'] as $i => $case) {
         $verb = $case['valid'] ? 'accepts' : 'rejects';
-        // The case number keeps names unique: Pest drops punctuation, so two inputs
-        // that differ only in separators would otherwise collide.
+        // O número do caso mantém os nomes únicos: o Pest descarta a pontuação, então duas
+        // entradas que só diferem nos separadores colidiriam.
         $name = sprintf('case %d %s %s', $i, $verb, json_encode($case['input'], JSON_THROW_ON_ERROR));
 
         it($name, function () use ($case) {
@@ -70,7 +71,7 @@ describe('Parity: spec/renavam.json, same answers in PHP and TypeScript', functi
             if (!$case['valid']) {
                 expect($result->meta)->toBeNull();
             } elseif (array_key_exists('meta', $case)) {
-                // A field the spec leaves out is expected to be null.
+                // Um campo que o spec omite deve ser null.
                 $expected = $case['meta'] === null ? null : new DocumentMeta(...$case['meta']);
                 expect($result->meta)->toEqual($expected);
             }

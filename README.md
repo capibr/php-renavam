@@ -1,13 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/renavam"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr/renavam
+<h1 align="center">capibr/renavam</h1>
 
-Validação e geração de RENAVAM (Registro Nacional de Veículos Automotores) para PHP.
-Funciona offline: confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e os
-dígito verificador (módulo 11). A mesma API existe em TypeScript, no pacote
-[`@capibr/renavam`](https://github.com/capibr/br/tree/main/packages/js/renavam).
+<p align="center">
+  <strong>Validação e geração de RENAVAM para PHP.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/renavam](https://capibr.github.io/bibliotecas/renavam)**
+<p align="center">
+  <a href="https://packagist.org/packages/capibr/renavam"><img src="https://img.shields.io/packagist/v/capibr/renavam?style=flat-square&color=1F9D55&label=packagist" alt="Versão no Packagist"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.php.net"><img src="https://img.shields.io/packagist/dependency-v/capibr/renavam/php?style=flat-square&color=15402A&label=php" alt="PHP"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/php/renavam/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/renavam"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#renavam">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/renavam">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/renavam">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/renavam">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e o dígito verificador
+(módulo 11).
 
 ## Instalação
 
@@ -15,7 +36,8 @@ dígito verificador (módulo 11). A mesma API existe em TypeScript, no pacote
 composer require capibr/renavam
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -66,7 +88,10 @@ de permissão vence tudo, inclusive o dígito verificador.
 | `Renavam::generate($f)`      | `generate(f)`    | Um RENAVAM válido e aleatório, para dados de teste                                 |
 | `new Renavam($v)`            | `new Renavam(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
-Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Os valores de `Capibr\Core\Contracts\ReasonCode`, na ordem em que são verificados (as listas vêm
+antes do cálculo):
 
 | `reason`          | Quando                                                   |
 | ----------------- | -------------------------------------------------------- |
@@ -85,4 +110,5 @@ podem coincidir com o RENAVAM de um veículo real.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/renavam/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

@@ -10,17 +10,17 @@ use Capibr\Core\Contracts\ValidationResult;
 use Capibr\Core\Support\Random;
 
 /**
- * Validates Brazilian RENAVAM (Registro Nacional de Veículos Automotores) numbers:
- * 10 base digits and 1 check digit.
+ * Valida números de RENAVAM (Registro Nacional de Veículos Automotores):
+ * 10 dígitos de base e 1 dígito verificador.
  *
- * Check digit: weighted sum of the base (weights 2, 3, 4, 5, 6, 7, 8, 9, 2, 3 from the
- * last base digit to the first), then 11 minus the sum modulo 11; a result of 10 or 11
- * gives 0.
+ * Dígito verificador: soma ponderada da base (pesos 2, 3, 4, 5, 6, 7, 8, 9, 2, 3 do
+ * último dígito da base para o primeiro), depois 11 menos a soma módulo 11; resultado
+ * 10 ou 11 dá 0.
  *
- * The RENAVAM has no canonical mask: format() returns the digits.
+ * O RENAVAM não tem máscara canônica: format() devolve os dígitos.
  *
- * Use it as an object (`(new Renavam($value))->validate()`, with allow and deny lists)
- * or through the static shortcuts, which mirror the TypeScript helpers:
+ * Use como objeto (`(new Renavam($value))->validate()`, com listas de permissão e de bloqueio)
+ * ou pelos atalhos estáticos, que espelham os auxiliares do TypeScript:
  *
  * | PHP                             | TypeScript    |
  * | ------------------------------- | ------------- |
@@ -35,41 +35,41 @@ use Capibr\Core\Support\Random;
 final class Renavam extends AbstractValidatableDocument
 {
     /**
-     * Weights of the 10 base digits, left to right (the base read from its last digit takes
-     * 2, 3, 4, 5, 6, 7, 8, 9, 2, 3).
+     * Pesos dos 10 dígitos de base, da esquerda para a direita (a base lida a partir do
+     * último dígito recebe 2, 3, 4, 5, 6, 7, 8, 9, 2, 3).
      */
     private const WEIGHTS = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
-    /** Validates $value and returns the rich result (valid, reason, normalized, meta). */
+    /** Valida $value e devolve o resultado completo (valid, reason, normalized, meta). */
     public static function validateValue(string $value): ValidationResult
     {
         return (new self($value))->validate();
     }
 
-    /** True when $value is a valid RENAVAM, with or without separators. */
+    /** True quando $value é um RENAVAM válido, com ou sem separadores. */
     public static function isValidValue(string $value): bool
     {
         return (new self($value))->isValid();
     }
 
-    /** The RENAVAM has no mask: returns the digits of $value. */
+    /** O RENAVAM não tem máscara: devolve os dígitos de $value. */
     public static function formatValue(string $value): string
     {
         return (new self($value))->format();
     }
 
-    /** Removes everything that is not a digit. */
+    /** Remove tudo o que não é dígito. */
     public static function stripValue(string $value): string
     {
         return (new self($value))->strip();
     }
 
     /**
-     * Generates a valid RENAVAM (11 digits).
+     * Gera um RENAVAM válido (11 dígitos).
      *
-     * @param bool|null $formatted The RENAVAM has no mask, so the number is the same either way;
-     *                             kept for the same signature as the other documents.
-     * @return string A number that always passes {@see validate()}.
+     * @param bool|null $formatted O RENAVAM não tem máscara, então o número é o mesmo em
+     *                             qualquer caso; mantido pela mesma assinatura dos outros documentos.
+     * @return string Um número que sempre passa em {@see validate()}.
      */
     public static function generate(?bool $formatted = null): string
     {
@@ -89,12 +89,11 @@ final class Renavam extends AbstractValidatableDocument
     {
         $digits = $this->sanitize($this->raw());
 
-        // A RENAVAM has exactly 11 digits.
         if (strlen($digits) !== 11) {
             return ReasonCode::WrongLength;
         }
 
-        // The national registry does not assign a number made of one digit repeated.
+        // O cadastro nacional não atribui número formado por um só dígito repetido.
         if (self::isRepeated($digits)) {
             return ReasonCode::KnownInvalid;
         }
@@ -102,7 +101,7 @@ final class Renavam extends AbstractValidatableDocument
         return $digits[10] === (string) self::checkDigit($digits) ? null : ReasonCode::BadCheckDigit;
     }
 
-    /** Check digit of the first 10 digits of $digits (the base); any later digit is ignored. */
+    /** Dígito verificador dos 10 primeiros dígitos de $digits (a base); os seguintes são ignorados. */
     private static function checkDigit(string $digits): int
     {
         $sum = 0;
@@ -114,7 +113,7 @@ final class Renavam extends AbstractValidatableDocument
         return $dv >= 10 ? 0 : $dv;
     }
 
-    /** True when every character of $digits is the same (000..., 111..., and so on). */
+    /** True quando todos os caracteres de $digits são iguais (000..., 111... e assim por diante). */
     private static function isRepeated(string $digits): bool
     {
         return count(array_unique(str_split($digits))) === 1;

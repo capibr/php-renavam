@@ -8,7 +8,6 @@ use Capibr\Renavam\Renavam;
 
 describe(Renavam::class, function () {
 
-    // Ported from identum's RenavamValidation tests.
     it('validates RENAVAM (masked and unmasked) as true', function () {
         expect((new Renavam('60390908553'))->isValid())->toBeTrue()
             ->and((new Renavam('34118026873'))->isValid())->toBeTrue()
@@ -56,9 +55,9 @@ describe(Renavam::class, function () {
             ->and((new Renavam('12629629637'))->isValid())->toBeTrue();
     });
 
-    // Capibr tests.
+    // Testes da Capibr.
     it('gives each base position its weight (3, 2, 9, 8, 7, 6, 5, 4, 3, 2 from the left)', function () {
-        // A single 1 in each position: the sum is the weight, the digit is 11 - weight.
+        // Um único 1 em cada posição: a soma é o peso e o dígito é 11 - peso.
         $expected = ['8', '9', '2', '3', '4', '5', '6', '7', '8', '9'];
         for ($i = 0; $i < 10; $i++) {
             $base = str_repeat('0', $i) . '1' . str_repeat('0', 9 - $i);
@@ -67,13 +66,13 @@ describe(Renavam::class, function () {
     });
 
     it('turns 11 minus the remainder into 0 when it is 10 or 11', function () {
-        // 0010000001: sum 9 + 2 = 11, remainder 0, 11 - 0 = 11.
+        // 0010000001: soma 9 + 2 = 11, resto 0, 11 - 0 = 11.
         expect((new Renavam('00100000010'))->validate()->reason)->toBeNull()
             ->and((new Renavam('00100000011'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit)
-            // 0000000006: sum 12, remainder 1, 11 - 1 = 10.
+            // 0000000006: soma 12, resto 1, 11 - 1 = 10.
             ->and((new Renavam('00000000060'))->validate()->reason)->toBeNull()
             ->and((new Renavam('00000000061'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit)
-            // 0000000005: sum 10, remainder 10, 11 - 10 = 1 (kept).
+            // 0000000005: soma 10, resto 10, 11 - 10 = 1 (mantido).
             ->and((new Renavam('00000000051'))->validate()->reason)->toBeNull();
     });
 

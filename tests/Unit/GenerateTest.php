@@ -6,8 +6,8 @@ use Capibr\Core\Support\Random;
 use Capibr\Renavam\Renavam;
 
 /**
- * Makes Random::randomInt() return $numbers in order, then fall back to random_int().
- * Returns the list of [min, max] ranges it was asked for.
+ * Faz Random::randomInt() devolver $numbers em ordem e depois voltar a random_int().
+ * Devolve a lista dos intervalos [min, max] pedidos.
  *
  * @param list<int> $numbers
  * @return ArrayObject<int, array{int, int}>
@@ -27,7 +27,7 @@ function renavamDraw(array $numbers): ArrayObject
 }
 
 /**
- * The digits of $value as numbers.
+ * Os dígitos de $value como números.
  *
  * @return list<int>
  */
